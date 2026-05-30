@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Za Tamaru ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    max-width:600px;
+    position:relative;
+}
+
+h1{
+    color:#e91e63;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+    transition:.3s;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+#no{
+    background:#f44336;
+    color:white;
+    position:absolute;
+}
+
+.hidden{
+    display:none;
+}
+
+select{
+    padding:10px;
+    margin:10px;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="question1">
+    <h1>Ćao Tamara ❤️</h1>
+    <p>Već neko vrijeme razmišljam o ovome...</p>
+    <h2>Da li bi izašla sa mnom na dejt? 😊</h2>
+
+    <button id="yes" onclick="showStep2()">DA ❤️</button>
+    <button id="no">NE 😅</button>
+</div>
+
+<div class="card hidden" id="step2">
+    <h1>Yeeey! ❤️</h1>
+
+    <p>Koji termin ti najviše odgovara?</p>
+
+    <select>
+        <option>Petak veče</option>
+        <option>Subota veče</option>
+        <option>Nedelja popodne</option>
+    </select>
+
+    <p>Šta bi najviše voljela?</p>
+
+    <select>
+        <option>Večera 🍝</option>
+        <option>Kafa ☕</option>
+        <option>Šetnja 🌅</option>
+        <option>Iznenađenje 🎁</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="showFinal()">Nastavi ❤️</button>
+</div>
+
+<div class="card hidden" id="final">
+    <h1>Jedva čekam! ❤️</h1>
+
+    <p>
+        Hvala što si kliknula DA. 😊
+        <br><br>
+        Obećavam prijatno društvo, puno smijeha i lijepo provedeno vrijeme.
+    </p>
+
+    <h2>Vidimo se uskoro, Tamara ❤️</h2>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+function moveButton(){
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 80);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function showStep2(){
+    document.getElementById("question1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+}
+
+function showFinal(){
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
